@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет финансов</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <meta name="description" content="Бесплатный трекер личных финансов для управления доходами и расходами">
+    <meta name="keywords" content="финансы, бюджет, доходы, расходы, Таджикистан, TJS">
+    <meta name="author" content="Хурматулло">
+    <meta property="og:title" content="Finance Tracker - Учет финансов">
+    <meta property="og:description" content="Контролируйте свои финансы бесплатно">
+    <meta property="og:image" content="2.jpg">
+    <!-- Фавикон -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+</head>
+<body>
+    <!-- Экран авторизации -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-container">
+            <!-- Новый логотип -->
+            <div class="nav-logo auth-logo">
+                <img src="2.jpg" alt="Finance Tracker" class="logo-image">
+                <div class="logo-stack">
+                    <div class="logo-primary">FINANCE</div>
+                    <div class="logo-secondary">TRACKER</div>
+                </div>
+            </div>
+            <div class="image-box">
+                <div class="welcome-text">
+                    <h2>Добро пожаловать!</h2>
+                    <p>Если у вас нет аккаунта</p>
+                    <button class="switch-btn" id="switchToRegister">Регистрация</button>
+                </div>
+            </div>
+
+            <!-- Правая часть с формой входа -->
+            <div class="form-box login-form">
+                <div class="form-content">
+                    <h1>Вход</h1>
+
+                    <form id="loginForm">
+                        <div class="input-box">
+                            <input type="text" id="loginUsername" placeholder="Логин" required>
+                            <i class='bx bxs-user'></i>
+                        </div>
+
+                        <div class="input-box">
+                            <input type="password" id="loginPassword" placeholder="Пароль" required>
+                            <i class='bx bxs-lock-alt'></i>
+                        </div>
+
+                        <div class="forgot-link">
+                          <a href="#" id="forgotPasswordBtn">Забыли пароль?</a>
+                        </div>
+
+                        <button type="submit" name="btn">Войти</button>
+                        <button type="button" id="guestLogin" style="
+                              width: 100%;
+                              padding: 12px;
+                              background: #8b5cf6;
+                              color: white;
+                              border: none;
+                              border-radius: 8px;
+                              font-size: 16px;
+                              font-weight: 500;
+                              cursor: pointer;
+                              margin-top: 10px;
+                              transition: all 0.3s ease;
+                          ">
+                              🚀 Войти как гость
+                          </button>
+
+                        <p>или войдите через соцсети</p>
+
+                        <div class="social-icons">
+                            <a href="#" onclick="window.authManager.showMessage('Google авторизация в разработке')"><i class='bx bxl-google'></i></a>
+                            <a href="#" onclick="window.authManager.showMessage('Facebook авторизация в разработке')"><i class='bx bxl-facebook'></i></a>
+                            <a href="#" onclick="window.authManager.showMessage('GitHub авторизация в разработке')"><i class='bx bxl-github'></i></a>
+                            <a href="#" onclick="window.authManager.showMessage('LinkedIn авторизация в разработке')"><i class='bx bxl-linkedin'></i></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Правая часть с формой регистрации -->
+            <div class="form-box register-form">
+                <div class="form-content">
+                    <h1>Регистрация</h1>
+
+                    <form id="registerForm">
+                        <div class="input-box">
+                            <input type="text" id="regUsername" placeholder="Логин" required>
+                            <i class='bx bxs-user'></i>
+                        </div>
+
+                        <div class="input-box">
+                            <input type="email" id="regEmail" placeholder="E-mail" required>
+                            <i class='bx bxs-envelope'></i>
+                        </div>
+
+                        <div class="input-box">
+                            <input type="password" id="regPassword" placeholder="Пароль" required>
+                            <i class='bx bxs-lock-alt'></i>
+                        </div>
+
+                        <div class="avatar-upload">
+                            <label for="avatarInput" class="avatar-label">
+                                <i class='bx bxs-camera'></i>
+                                <span>Загрузить аватар</span>
+                            </label>
+                            <input type="file" id="avatarInput" accept="image/*" class="avatar-input">
+                            <div id="avatarPreview" class="avatar-preview"></div>
+                        </div>
+
+                        <button type="submit" name="btn">Зарегистрироваться</button>
+
+                        <p>или зарегистрируйтесь через соцсети</p>
+
+                        <div class="social-icons">
+                            <a href="#" onclick="window.authManager.showMessage('Google авторизация в разработке')"><i class='bx bxl-google'></i></a>
+                            <a href="#" onclick="window.authManager.showMessage('Facebook авторизация в разработке')"><i class='bx bxl-facebook'></i></a>
+                            <a href="#" onclick="window.authManager.showMessage('GitHub авторизация в разработке')"><i class='bx bxl-github'></i></a>
+                            <a href="#" onclick="window.authManager.showMessage('LinkedIn авторизация в разработке')"><i class='bx bxl-linkedin'></i></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Основное приложение (скрыто до входа) -->
+    <div id="appScreen" class="app-screen" style="display: none;">
+        <div class="app-header">
+            <div class="nav-logo">
+                <img src="2.jpg" alt="Finance Tracker" class="logo-image">
+                <div class="logo-stack">
+                    <div class="logo-primary">FINANCE</div>
+                    <div class="logo-secondary">TRACKER</div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#" class="nav-link active" data-section="main">Главная</a>
+                <a href="#" class="nav-link" data-section="analytics">Аналитика</a>
+                <a href="#" class="nav-link" data-section="contacts">Контакты</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-dropdown">
+                    <div class="user-trigger">
+                        <img id="userAvatar" src="" alt="Аватар" class="user-avatar" style="display: none;">
+                        <span id="currentUser" class="user-name">Пользователь</span>
+                        <i class='bx bx-chevron-down dropdown-arrow'></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <button id="logoutBtn" class="dropdown-item logout-btn">
+                            <i class='bx bx-log-out'></i>
+                            Выйти
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <header>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Доходы</div>
+                        <div class="stat-value income" id="totalIncome">0 TJS</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Расходы</div>
+                        <div class="stat-value expense" id="totalExpense">0 TJS</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Итог</div>
+                        <div class="stat-value total" id="totalBalance">0 TJS</div>
+                    </div>
+                </div>
+                <!-- УБРАНА КНОПКА АНАЛИТИКИ -->
+            </header>
+
+            <div class="main-content">
+                <!-- Левая колонка - компактные формы -->
+                <div class="compact-forms">
+                    <div class="form-tabs">
+                        <button class="tab-btn active" data-tab="income">💵 Доход</button>
+                        <button class="tab-btn" data-tab="expense">💸 Расход</button>
+                        <button class="tab-btn" data-tab="templates">📝 Шаблоны</button>
+                        <button class="tab-btn" data-tab="recurring">🔄 Повторяющиеся</button>
+
+                    </div>
+
+                    <div class="tab-content">
+                        <!-- Форма дохода -->
+                        <div class="tab-pane active" id="incomeTab">
+                            <form id="incomeForm" class="compact-form">
+                                <div class="form-row">
+                                    <div class="form-group compact">
+                                        <input type="text" id="incomeDescription" placeholder="Описание дохода" required>
+                                    </div>
+                                    <div class="form-group compact">
+                                        <input type="number" id="incomeAmount" placeholder="Сумма в TJS" required min="1" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group compact">
+                                        <select id="incomeCategory">
+                                            <option value="зарплата">Зарплата</option>
+                                            <option value="фриланс">Фриланс</option>
+                                            <option value="инвестиции">Инвестиции</option>
+                                            <option value="подарок">Подарок</option>
+                                            <option value="другое">Другое</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group compact">
+                                        <input type="date" id="incomeDate" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="income-btn compact-btn">+ Добавить доход</button>
+                            </form>
+                        </div>
+
+                        <!-- Форма расхода -->
+                        <div class="tab-pane" id="expenseTab">
+                            <form id="expenseForm" class="compact-form">
+                                <div class="form-row">
+                                    <div class="form-group compact">
+                                        <input type="text" id="expenseDescription" placeholder="Описание расхода" required>
+                                    </div>
+                                    <div class="form-group compact">
+                                        <input type="number" id="expenseAmount" placeholder="Сумма в TJS" required min="1" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group compact">
+                                        <select id="expenseCategory">
+                                            <option value="еда">Еда</option>
+                                            <option value="транспорт">Транспорт</option>
+                                            <option value="развлечения">Развлечения</option>
+                                            <option value="покупки">Покупки</option>
+                                            <option value="здоровье">Здоровье</option>
+                                            <option value="другое">Другое</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group compact">
+                                        <input type="date" id="expenseDate" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="expense-btn compact-btn">− Добавить расход</button>
+                            </form>
+                        </div>
+
+                        <!-- Вкладка шаблонов -->
+                        <div class="tab-pane" id="templatesTab">
+                            <div class="templates-section">
+                                <h4>Быстрые шаблоны</h4>
+                                <div class="templates-grid" id="templatesGrid">
+                                    <!-- Шаблоны будут добавляться динамически -->
+                                </div>
+                                <div class="add-template-form">
+                                    <h5>Создать новый шаблон</h5>
+                                    <form id="addTemplateForm">
+                                        <div class="form-row">
+                                            <div class="form-group compact">
+                                                <input type="text" id="templateDescription" placeholder="Описание" required>
+                                            </div>
+                                            <div class="form-group compact">
+                                                <input type="number" id="templateAmount" placeholder="Сумма" required min="1" step="0.01">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group compact">
+                                                <select id="templateType">
+                                                    <option value="expense">Расход</option>
+                                                    <option value="income">Доход</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group compact">
+                                                <select id="templateCategory">
+                                                    <option value="еда">Еда</option>
+                                                    <option value="транспорт">Транспорт</option>
+                                                    <option value="развлечения">Развлечения</option>
+                                                    <option value="покупки">Покупки</option>
+                                                    <option value="здоровье">Здоровье</option>
+                                                    <option value="другое">Другое</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="template-btn compact-btn">➕ Создать шаблон</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка повторяющихся платежей -->
+                        <div class="tab-pane" id="recurringTab">
+                            <div class="recurring-section">
+                                <h4>Повторяющиеся платежи</h4>
+                                <div class="recurring-list" id="recurringList">
+                                    <!-- Повторяющиеся платежи будут добавляться динамически -->
+                                </div>
+                                <div class="add-recurring-form">
+                                    <h5>Добавить повторяющийся платеж</h5>
+                                    <form id="addRecurringForm">
+                                        <div class="form-row">
+                                            <div class="form-group compact">
+                                                <input type="text" id="recurringDescription" placeholder="Описание" required>
+                                            </div>
+                                            <div class="form-group compact">
+                                                <input type="number" id="recurringAmount" placeholder="Сумма" required min="1" step="0.01">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group compact">
+                                                <select id="recurringType">
+                                                    <option value="expense">Расход</option>
+                                                    <option value="income">Доход</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group compact">
+                                                <select id="recurringCategory">
+                                                    <option value="еда">Еда</option>
+                                                    <option value="транспорт">Транспорт</option>
+                                                    <option value="развлечения">Развлечения</option>
+                                                    <option value="покупки">Покупки</option>
+                                                    <option value="здоровье">Здоровье</option>
+                                                    <option value="другое">Другое</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group compact">
+                                                <select id="recurringFrequency">
+                                                    <option value="daily">Ежедневно</option>
+                                                    <option value="weekly">Еженедельно</option>
+                                                    <option value="monthly">Ежемесячно</option>
+                                                    <option value="yearly">Ежегодно</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group compact">
+                                                <input type="date" id="recurringStartDate" required>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="recurring-btn compact-btn">🔄 Создать повторяющийся платеж</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Вкладка анализа расходов -->
+                        <div class="analysis-forms" style="margin-top: 20px;">
+                                  <div class="form-header">
+                                      <h3>📊 Анализ расходов</h3>
+                                  </div>
+                            <div class="analysis-section">
+                                <h4>Анализ и оптимизация</h4>
+
+                                <!-- Расчет экономии -->
+                                <div class="savings-calculator">
+                                    <h5>💰 Калькулятор экономии</h5>
+                                    <p>Посчитайте, сколько вы сэкономите, если откажетесь от определенных расходов:</p>
+
+                                    <div class="expense-categories-checkboxes" id="expenseCategoriesCheckboxes">
+                                        <!-- Категории будут добавляться динамически -->
+                                    </div>
+
+                                    <div class="savings-result">
+                                        <div class="savings-item">
+                                            <span>Ежемесячная экономия:</span>
+                                            <strong id="monthlySavings">0 TJS</strong>
+                                        </div>
+                                        <div class="savings-item">
+                                            <span>Годовая экономия:</span>
+                                            <strong id="yearlySavings">0 TJS</strong>
+                                        </div>
+                                        <div class="savings-item">
+                                            <span>За 5 лет:</span>
+                                            <strong id="fiveYearSavings">0 TJS</strong>
+                                        </div>
+                                    </div>
+
+                                    <button id="calculateSavings" class="compact-btn" style="background: #10b981;">
+                                        🧮 Рассчитать экономию
+                                    </button>
+                                </div>
+
+                                <!-- Анализ по дням недели -->
+                                <div class="weekday-analysis" style="margin-top: 20px;">
+                                    <h5>📅 Расходы по дням недели</h5>
+                                    <canvas id="weekdayChart" height="200"></canvas>
+                                    <div id="weekdayStats" class="weekday-stats">
+                                        <!-- Статистика будет добавляться динамически -->
+                                    </div>
+                                </div>
+
+                                <!-- Напоминания -->
+                                <div class="reminders-section" style="margin-top: 20px;">
+                                    <h5>🔔 Предстоящие платежи</h5>
+                                    <div class="reminders-list" id="remindersList">
+                                        <!-- Напоминания будут добавляться динамически -->
+                                    </div>
+                                    <div class="reminder-settings">
+                                        <label>
+                                            <input type="checkbox" id="enableReminders" checked>
+                                            Включить напоминания
+                                        </label>
+                                        <div class="form-row" style="margin-top: 10px;">
+                                            <div class="form-group compact">
+                                                <label>Напоминать за (дней):</label>
+                                                <input type="number" id="reminderDays" min="1" max="7" value="2" style="width: 100%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка - список -->
+                <div class="transactions-list">
+                    <div class="list-header">
+                        <h3>История операций</h3>
+                        <div class="filters">
+                            <div class="filter-group">
+                                <div class="search-box">
+                                    <input type="text" id="searchInput" placeholder="🔍 Поиск по описанию...">
+                                    <button id="clearSearch" class="clear-search-btn" style="display: none;">✕</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <select id="filterType">
+                                    <option value="all">Все операции</option>
+                                    <option value="income">Только доходы</option>
+                                    <option value="expense">Только расходы</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <select id="filterCategory">
+                                    <option value="all">Все категории</option>
+                                    <optgroup label="Доходы">
+                                        <option value="зарплата">Зарплата</option>
+                                        <option value="фриланс">Фриланс</option>
+                                        <option value="инвестиции">Инвестиции</option>
+                                        <option value="подарок">Подарок</option>
+                                        <option value="другое">Другое</option>
+                                    </optgroup>
+                                    <optgroup label="Расходы">
+                                        <option value="еда">Еда</option>
+                                        <option value="транспорт">Транспорт</option>
+                                        <option value="развлечения">Развлечения</option>
+                                        <option value="покупки">Покупки</option>
+                                        <option value="здоровье">Здоровье</option>
+                                        <option value="другое">Другое</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <select id="filterDate">
+                                    <option value="all">За все время</option>
+                                    <option value="today">Сегодня</option>
+                                    <option value="yesterday">Вчера</option>
+                                    <option value="week">Эта неделя</option>
+                                    <option value="month">Этот месяц</option>
+                                    <option value="year">Этот год</option>
+                                    <option value="custom">Выбрать дату</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group custom-date" id="customDateFilter" style="display: none;">
+                                <input type="date" id="filterCustomDate">
+                            </div>
+
+                            <button id="clearAll">Очистить все</button>
+                        </div>
+                    </div>
+                    <div id="transactionsContainer">
+                        <p class="no-transactions">Операций пока нет</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК КОНТАКТОВ В ГЛАВНОЙ ФОРМЕ (перед футером) -->
+            <div id="mainContacts" class="contacts-block" style="display: none;">
+                <div class="contacts-content">
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class='bx bx-envelope'></i>
+                            </div>
+                            <h3>Email</h3>
+                            <p>hurmatullo64@gmail.com</p>
+                            <a href="mailto:hurmatullo64@gmail.com" class="contact-link">Написать нам</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class='bx bx-phone'></i>
+                            </div>
+                            <h3>Телефон</h3>
+                            <p>+992 (918) 96 24 44</p>
+                            <a href="tel:+992918962444" class="contact-link">Позвонить</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class='bx bx-map'></i>
+                            </div>
+                            <h3>Адрес</h3>
+                            <p>Таджикистан, г. Душанбе, ул. Неъмат Карабаева 5</p>
+                            <a href="#" class="contact-link">Посмотреть на карте</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Обратная связь</h3>
+                        <form id="feedbackForm">
+                            <div class="form-group">
+                                <input type="text" id="feedbackName" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="feedbackEmail" placeholder="Ваш email" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="feedbackMessage" placeholder="Ваше сообщение" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Отправить сообщение</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Секция аналитики (остается как отдельная страница) -->
+    <div class="analytics-section" id="analyticsSection" style="display: none;">
+        <div class="analytics-header">
+            <h2>Аналитика и отчеты</h2>
+            <button id="backToMain" class="back-btn">← Назад к финансам</button>
+        </div>
+
+        <div class="analytics-tabs">
+            <button class="analytics-tab active" data-tab="charts">📈 Графики</button>
+            <button class="analytics-tab" data-tab="export">💾 Экспорт</button>
+            <button class="analytics-tab" data-tab="comparison">📊 Сравнение</button>
+            <button class="analytics-tab" data-tab="budgets">🎯 Бюджеты</button>
+            <button class="analytics-tab" data-tab="share">🔗 Общий доступ</button>
+        </div>
+
+        <div class="analytics-content">
+            <!-- Вкладка графиков -->
+            <div class="analytics-tab-content active" id="chartsTab">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Расходы по категориям</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Динамика доходов/расходов</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="chart-container full-width">
+                        <h3>Распределение по месяцам</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка экспорта -->
+            <div class="analytics-tab-content" id="exportTab">
+                <div class="export-options">
+                    <div class="export-card">
+                        <h3>📄 Экспорт в CSV</h3>
+                        <p>Скачайте данные в формате CSV для анализа в Excel</p>
+                        <button id="exportCSV" class="export-btn">Экспортировать CSV</button>
+                    </div>
+                    <div class="export-card">
+                        <h3>📊 Экспорт в Excel</h3>
+                        <p>Скачайте готовый Excel файл с отчетами</p>
+                        <button id="exportExcel" class="export-btn">Экспортировать Excel</button>
+                    </div>
+                    <div class="export-card">
+                        <h3>🖨️ Печать отчета</h3>
+                        <p>Распечатайте финансовый отчет</p>
+                        <button id="printReport" class="export-btn">Напечатать отчет</button>
+                    </div>
+                </div>
+
+                <div class="export-preview">
+                    <h4>Предпросмотр данных</h4>
+                    <div class="data-preview" id="dataPreview"></div>
+                </div>
+            </div>
+
+            <!-- Вкладка сравнения -->
+            <div class="analytics-tab-content" id="comparisonTab">
+                <div class="comparison-controls">
+                    <div class="comparison-period">
+                        <label>Период 1:</label>
+                        <select id="period1">
+                            <option value="current_month">Текущий месяц</option>
+                            <option value="previous_month">Прошлый месяц</option>
+                            <option value="current_year">Текущий год</option>
+                            <option value="previous_year">Прошлый год</option>
+                            <option value="custom">Выбрать период</option>
+                        </select>
+                        <div class="custom-period" id="customPeriod1" style="display: none;">
+                            <input type="date" id="startDate1">
+                            <span>до</span>
+                            <input type="date" id="endDate1">
+                        </div>
+                    </div>
+
+                    <div class="comparison-period">
+                        <label>Период 2:</label>
+                        <select id="period2">
+                            <option value="previous_month">Прошлый месяц</option>
+                            <option value="current_month">Текущий месяц</option>
+                            <option value="previous_year">Прошлый год</option>
+                            <option value="current_year">Текущий год</option>
+                            <option value="custom">Выбрать период</option>
+                        </select>
+                        <div class="custom-period" id="customPeriod2" style="display: none;">
+                            <input type="date" id="startDate2">
+                            <span>до</span>
+                            <input type="date" id="endDate2">
+                        </div>
+                    </div>
+
+                    <button id="comparePeriods" class="compare-btn">Сравнить</button>
+                </div>
+
+                <div class="comparison-results">
+                    <div class="comparison-chart">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                    <div class="comparison-stats" id="comparisonStats"></div>
+                </div>
+            </div>
+
+            <!-- Вкладка бюджетов -->
+            <div class="analytics-tab-content" id="budgetsTab">
+                <div class="budgets-header">
+                    <h3>Планирование бюджетов</h3>
+                    <button id="addBudget" class="add-budget-btn">+ Добавить бюджет</button>
+                </div>
+
+                <div class="budgets-list" id="budgetsList">
+                    <!-- Бюджеты будут добавляться динамически -->
+                </div>
+
+                <div class="budget-progress">
+                    <h4>Прогресс по бюджетам</h4>
+                    <div class="progress-bars" id="budgetProgress"></div>
+                </div>
+            </div>
+            <div class="analytics-tab-content" id="shareTab">
+    <div class="share-section">
+        <h3>Поделиться отчетами</h3>
+
+        <div class="share-options">
+            <div class="share-card">
+                <h4>📊 Сводный отчет</h4>
+                <p>Общая статистика доходов и расходов</p>
+                <button class="share-btn" data-report="summary">Создать публичную ссылку</button>
+            </div>
+
+            <div class="share-card">
+                <h4>📈 Расходы по категориям</h4>
+                <p>Детализация расходов</p>
+                <button class="share-btn" data-report="expenses">Создать публичную ссылку</button>
+            </div>
+
+            <div class="share-card">
+                <h4>📅 Ежемесячный отчет</h4>
+                <p>Динамика по месяцам</p>
+                <button class="share-btn" data-report="monthly">Создать публичную ссылку</button>
+            </div>
+        </div>
+
+        <div class="shared-links">
+            <h4>Ваши публичные ссылки</h4>
+            <div id="sharedLinksList" class="links-list">
+                <!-- Ссылки будут добавляться динамически -->
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Finance Tracker. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link" data-section="contacts">Контакты</a>
+                    <a href="#" class="footer-link" data-section="privacy">Политика конфиденциальности</a>
+                    <a href="#" class="footer-link" data-section="terms">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
